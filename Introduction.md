@@ -32,22 +32,52 @@ This model applies DBSCAN (Density-Based Spatial Clustering of Applications with
 
 ## Data Inputs 
 
-This section outlines where various data sources come from, and open access alternatives if needed. 
+This section outlines where various data sources come from, and open access alternatives if needed.
+
+### Amsterdam Municipality
+
+External to the code.
+
+Name: **GemeenteAmsterdam.geojson**
+
+This data shows the municipal boundaries of Amsterdam. The file is stored on the Github.
 
 ### Network Data 
 Directly in the code 
 
 Name: **Network_Amsterdam.geojson**
 
-The network data is pulled from osmnx. The network considered is specifically for walking only. The code to pull the network in integrated into each script, and the data can thus be pulled directly. If the bounding box and area considered is changed, make sure that this is changed across all scripts for consistency. Internal to the code. 
+The network data is pulled from osmnx. The network considered is specifically for walking. The code to pull the network is integrated into each script, and the data can thus be pulled directly. If the bounding box and area considered is changed, make sure that this is changed across all scripts for consistency. 
 
 ### Location Essential Services 
-
 Directly in the code. 
 
 Name: **POIs.geojson**
 
-The locations are also pulled directly from OSM through the different tags set. Both tags and area are defined in the code, so there is no need to consider this unless either area or tags should be changed. 
+The locations are also pulled directly from osmnx through the different tags set. Both tags and area are defined in the code, so there is no need to consider this unless either area or tags should be changed. 
+
+### Building Location and Residential Units 
+
+External to the code. 
+
+Name Buildings: **buildings.gpkg**
+Name Residential Unit: **residential_units.gpkg**
+
+This data is extracted from the BAG data set. This data exists for the whole Netherlands and contains both the location of building and the nuber of residential units in the buildings. The data can be found on [pdok](https://service.pdok.nl/lv/bag/atom/bag.xml). Using Qgis this data was preprocessed to divide into a seperate layer of residential units and buildings. This was then subsequently clipped to the mask of the municipality of Amsterdam.
+
+### Population Distribution 
+
+External to the code. 
+
+Name:  **cbs100x100.gpkg**
+
+This data is taken from the CBS platform which provides information how many people within different demographics live within the 100x100 meter squares. The data can be found on [CBS](https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-data/kaart-van-100-meter-bij-100-meter-met-statistieken).
+
+### Neighbourhood Boundaries
+
+name: **neighbourhoods.gpkg**
+
+This data countains the boundaries of the various neighbourhoods in Amsterdam. This data is downloaded from [CBS](https://geodata.cbs.nl/files/Wijkenbuurtkaart/WijkBuurtkaart_2023_v2.zip)
 
 ### Shade Data 
 
@@ -56,7 +86,15 @@ External to the code.
 Name: **Shade Raster Tiles**
 
 This data is half hourly raster maps of shade patterns in urban areas. The data for Amsterdam came from another project [Shade Calculation Project](https://github.com/jsscmnhn/shady_amsterdam/tree/main/shade_calculation).
-To replicate the data source for Amsterdam or another area the stops outlined in the Github of the project should be followed.  
+To replicate the data source for Amsterdam or another area the steps outlined in the Github of the project should be followed.
+
+### PET 
+
+External to the code. 
+
+Name: **PET Raster Tiles**
+
+This data is a raster dataset which shows, per cell, what the estimated PET is. For the current code the PET layer is provided by the Municipality of Amsterdam. However, the Klimaateffect Atlas provides an open-source alternative which covers the whole Netherlands. Search Perceived Temperature Heat Map on [Klimaateffectatlas](https://www.klimaateffectatlas.nl/nl/kaartviewer).
 
 ### Pavement use Case and Material 
 
@@ -64,7 +102,7 @@ External to the code.
 
 Name: **materialisation.gpkg**
 
-This data is received from the municipality and are shape files which show the use case of different roads as well as material in them. To run the code a similar data set which shows roads as polygons should be used. If there is no detailed option available, the Pdok provides a basic polygon layer which can be used [Basisregistratie Grootschalige Topografie](https://www.pdok.nl/introductie/-/article/basisregistratie-grootschalige-topografie-bgt-)
+This data is received from Amsterdam municipality and are shape files which show the use case of different roads as well as material. To run the code a similar data set, which shows roads as polygons should be used. If there is no detailed option available, Pdok provides a basic polygon layer which can be used [Basisregistratie Grootschalige Topografie](https://www.pdok.nl/introductie/-/article/basisregistratie-grootschalige-topografie-bgt-)
 
 ### Adjustment Curve
 
@@ -72,38 +110,4 @@ External to the code.
 
 Name: **adjustment_curve.csv**
 
-Shade is valued differently at different times since it does not have the same importance across the day. This model uses airtemperature and UV exposure to create the weighted scores. This data file contains the weights to multiply the shade score with at different times of the day. The file for the curve is store on the Github.
-
-### Amsterdam Municipality
-
-External to the code.
-
-Name: **GemeenteAmsterdam.geojson**
-
-This data showes the municipal boundaries of Amsterdam. The file is stored on the Github.
-
-
-### PET 
-
-External to the code. 
-
-Name: **PET Raster Tiles***
-
-This data is a raster data set which shows per cell what the estimated PET is. For the current code the PET layer is provided by the Municipality of Amsterdam. However, the Klimaateffect Atlas provides an open-source alternative which covers the whole Netherlands. Search Perceived Temperature heat map on [Klimaateffectatlas](https://www.klimaateffectatlas.nl/nl/kaartviewer)
-
-### Building Location and Residential Units 
-
-External to the code. 
-
-Name: **Name**
-
-This data is extracted from the BAG data set. This data exists for the whole Netherlands and contains both the location of building and the nuber of residential units in the buildings. The data can be found on [pdok] 
-(https://service.pdok.nl/lv/bag/atom/bag.xml) 
-
-### Population Distribution 
-
-External to the code. 
-
-Name:  **Name**
-
-This data is taken from the CBS platform which provides information how many people within different demographics live within the 100x100 meter squares. The data can be found on [CBS](https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-data/kaart-van-100-meter-bij-100-meter-met-statistieken)
+Shade is valued differently at different times since it does not have the same importance across the day. This model uses air-temperature and UV exposure to create the weighted scores. This data file contains the weights to multiply the shade score with at different times of the day. The file for the curve is stored on the Github.
